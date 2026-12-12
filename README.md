@@ -239,7 +239,7 @@ Sessions/Vesper/
 
 MIT — see [LICENSE](LICENSE).
 
-Copyright (c) 2026 ExtremelyLewdSaints with assistance from Grok (xAI).
+Copyright (c) 2026 ExtremelyLewdSaints with assistance from Grok (SpaceXSI).
 
 ---
 
