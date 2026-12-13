@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """VesperForge — local session browser for Grok Build."""
-# Copyright (c) 2026 ExtremelyLewdSaints with assistance from Grok (xAI) - https://x.ai
+# Copyright (c) 2026 CrimsonLabDev with assistance from Grok (xSI) - https://x.ai
 
 from __future__ import annotations
 

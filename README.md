@@ -53,7 +53,7 @@ UI toolbar: **New default · Copy new · Refresh · Sync to Obsidian**. The cont
 
 ```bash
 # 1. Clone
-git clone https://github.com/ExtremelyLewdSaints/nasty-session-pit.git
+git clone https://github.com/CrimsonLabDev/nasty-session-pit.git
 cd nasty-session-pit
 
 # 2. Dependencies
@@ -68,7 +68,7 @@ python3 server.py
 # open http://127.0.0.1:7420/
 ```
 
-> **Rename note:** GitHub redirects `ExtremelyLewdSaints/vesper-forge` and `ExtremelyLewdSaints/nasty-session-pit` → `ExtremelyLewdSaints/nasty-session-pit`.
+> **Rename note:** GitHub redirects `ExtremelyLewdSaints/vesper-forge` and `ExtremelyLewdSaints/nasty-session-pit` → `CrimsonLabDev/nasty-session-pit`.
 
 ### Optional launcher (this machine)
 
@@ -239,7 +239,7 @@ Sessions/Vesper/
 
 MIT — see [LICENSE](LICENSE).
 
-Copyright (c) 2026 ExtremelyLewdSaints with assistance from Grok (xAI).
+Copyright (c) 2026 CrimsonLabDev with assistance from Grok (xSI).
 
 ---
 

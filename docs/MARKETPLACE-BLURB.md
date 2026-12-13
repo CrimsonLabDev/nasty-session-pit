@@ -22,4 +22,4 @@ Nasty Session Pit (formerly VesperForge) helps you manage local Grok Build sessi
 - See last-open sessions and 90 days of history in the right column
 - Mark a session Done or In progress. A click pins that state until the transcript changes
 
-**Repo:** https://github.com/ExtremelyLewdSaints/nasty-session-pit
+**Repo:** https://github.com/CrimsonLabDev/nasty-session-pit
