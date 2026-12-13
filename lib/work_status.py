@@ -6,10 +6,20 @@ sessions. A missing file means every session is in progress.
 
 from __future__ import annotations
 
-import fcntl
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
+
+try:
+    import msvcrt
+except ImportError:
+    msvcrt = None
 
 STATE_PATH = Path.home() / ".local" / "state" / "vesper-open-sessions" / "work_status.json"
 LOCK_PATH = STATE_PATH.with_suffix(".lock")
@@ -87,13 +97,29 @@ def _write_state(data: dict) -> None:
 
 
 class _lock:
+    """Exclusive lock. fcntl on Unix, msvcrt on Windows."""
+
     def __enter__(self):
         LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
-        self.handle = LOCK_PATH.open("a+")
-        fcntl.flock(self.handle, fcntl.LOCK_EX)
+        self.handle = LOCK_PATH.open("a+b")
+        if fcntl is not None:
+            fcntl.flock(self.handle, fcntl.LOCK_EX)
+        elif msvcrt is not None:
+            self.handle.seek(0, os.SEEK_END)
+            if self.handle.tell() < 1:
+                self.handle.write(b"\0")
+                self.handle.flush()
+            self.handle.seek(0)
+            msvcrt.locking(self.handle.fileno(), msvcrt.LK_LOCK, 1)
         return self.handle
 
     def __exit__(self, exc_type, exc, tb):
-        fcntl.flock(self.handle, fcntl.LOCK_UN)
-        self.handle.close()
+        try:
+            if fcntl is not None:
+                fcntl.flock(self.handle, fcntl.LOCK_UN)
+            elif msvcrt is not None:
+                self.handle.seek(0)
+                msvcrt.locking(self.handle.fileno(), msvcrt.LK_UNLCK, 1)
+        finally:
+            self.handle.close()
         return False

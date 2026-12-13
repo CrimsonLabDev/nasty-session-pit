@@ -4,7 +4,7 @@ Formerly **VesperForge**. Same local power — **cosmic purple / hot magenta** n
 
 Local web UI for browsing, resuming, and syncing **Grok Build** sessions to **Obsidian**.
 
-**Audience:** People who run [Grok Build](https://x.ai) (CLI/TUI) on Linux and keep notes in Obsidian.
+**Audience:** People who run [Grok Build](https://x.ai) (CLI/TUI) and keep notes in Obsidian.
 
 **Not for:** Cloud multi-user hosting, non-Grok agents, or generic chat history apps.
 
@@ -42,10 +42,10 @@ UI toolbar: **New default · Copy new · Refresh · Sync to Obsidian**. The cont
 
 | Item | Notes |
 |------|--------|
-| OS | Linux (tested on Ubuntu) |
+| OS | Windows, macOS, or Linux. The page was exercised on Ubuntu. |
 | Python | 3.10+ |
 | Grok Build CLI | `grok` on `PATH` |
-| Optional | `tmux` (Open in tmux), Obsidian vault for sync |
+| Optional | `tmux` when you want Open in tmux. A Linux user service can keep the page up. Neither exists on a stock Windows install, and the page still opens without them. |
 
 ---
 
@@ -58,6 +58,7 @@ cd nasty-session-pit
 
 # 2. Dependencies
 python3 -m pip install -r requirements.txt --user
+# Windows: py -3 -m pip install -r requirements.txt --user
 
 # 3. Optional: install Obsidian exporter on PATH
 install -m 755 scripts/grok-export-to-obsidian ~/bin/grok-export-to-obsidian
@@ -65,6 +66,7 @@ install -m 755 scripts/grok-export-to-obsidian ~/bin/grok-export-to-obsidian
 
 # 4. Run (listens on 127.0.0.1 only)
 python3 server.py
+# Windows: py -3 server.py
 # open http://127.0.0.1:7420/
 ```
 
@@ -220,9 +222,9 @@ Sessions/Vesper/
 
 ## Known limits
 
-- Linux-focused; other OS untested
+- Open in tmux needs a tmux server. Windows does not ship one.
+- The systemd user unit is Linux only. macOS would use its own login service.
 - Obsidian path is fixed to a conventional vault layout (override requires code change today)
-- “Open in tmux” requires a working tmux server
 - Session delete uses `grok sessions delete` (irreversible)
 
 ---

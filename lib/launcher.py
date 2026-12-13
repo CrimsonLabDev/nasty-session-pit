@@ -25,20 +25,27 @@ def _tmux_available() -> bool:
     return shutil.which("tmux") is not None
 
 
+def _user_id() -> int:
+    getuid = getattr(os, "getuid", None)
+    if getuid is None:
+        return 0
+    return int(getuid())
+
+
 def _tmux_args() -> list[str]:
     args = ["tmux"]
     tmux_env = os.environ.get("TMUX", "")
     if tmux_env:
         args.extend(["-S", tmux_env.split(",", 1)[0]])
     else:
-        default = Path(f"/tmp/tmux-{os.getuid()}/default")
+        default = Path(f"/tmp/tmux-{_user_id()}/default")
         if default.exists():
             args.extend(["-S", str(default)])
     return args
 
 
 def _runtime_dir() -> Path:
-    return Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
+    return Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{_user_id()}"))
 
 
 def _find_xauthority() -> str | None:
