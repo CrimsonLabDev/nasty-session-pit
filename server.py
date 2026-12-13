@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -76,7 +77,7 @@ def _resolve_export_script() -> Path:
 EXPORT_SCRIPT = _resolve_export_script()
 DEFAULT_OBSIDIAN_DIR = Path.home() / "obsidian-vault/Second-Brain/Sessions/Vesper"
 # Keep legacy log name for existing tooling; also readable as VesperForge sync log.
-SYNC_LOG_PATH = Path("/tmp/vesper-hub-obsidian-sync.log")
+SYNC_LOG_PATH = Path(tempfile.gettempdir()) / "vesper-hub-obsidian-sync.log"
 SYNC_TIMEOUT_SEC = 300
 
 logger = logging.getLogger("vesperforge")
