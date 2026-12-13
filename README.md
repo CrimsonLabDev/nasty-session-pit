@@ -18,6 +18,10 @@ Sample sessions (made-up titles, ids, and paths — not a live screen):
 
 ![Nasty Session Pit — sample sessions](docs/screenshots/nasty-session-pit-sample.png)
 
+On Windows 11, in the browser. Empty, which is what a machine with no sessions shows:
+
+![Nasty Session Pit on Windows](docs/screenshots/02-windows.png)
+
 ---
 
 ## Features
@@ -42,7 +46,7 @@ UI toolbar: **New default · Copy new · Refresh · Sync to Obsidian**. The cont
 
 | Item | Notes |
 |------|--------|
-| OS | Windows, macOS, or Linux. The page was exercised on Ubuntu. |
+| OS | Windows, macOS, or Linux. The page was exercised on Ubuntu and on Windows 11. |
 | Python | 3.10+ |
 | Grok Build CLI | `grok` on `PATH` |
 | Optional | `tmux` when you want Open in tmux. A Linux user service can keep the page up. Neither exists on a stock Windows install, and the page still opens without them. |
