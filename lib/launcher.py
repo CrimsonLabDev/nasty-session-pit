@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import quote
@@ -171,7 +172,36 @@ def _open_via_cli(note: Path) -> LaunchResult | None:
     return LaunchResult(False, " ".join(cmd), detail)
 
 
+def _shell_open(target: str, note: Path) -> LaunchResult:
+    """Windows shell handler for an obsidian:// link or a note path."""
+    startfile = getattr(os, "startfile", None)
+    if startfile is None:
+        return LaunchResult(False, target, "This Windows Python has no os.startfile")
+    try:
+        startfile(target)
+    except OSError as exc:
+        return LaunchResult(False, target, f"Could not open the note: {exc}")
+    return LaunchResult(True, target, f"Opened in Obsidian: {note.name}")
+
+
+def _command_open(name: str, args: list[str], uri: str, note: Path) -> LaunchResult:
+    """macOS `open`, or any single opener that takes the URI as arguments."""
+    try:
+        proc = _run([name, *args], timeout=10)
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        return LaunchResult(False, uri, f"{name} failed: {exc}")
+    if proc.returncode == 0:
+        return LaunchResult(True, uri, f"Opened in Obsidian: {note.name}")
+    detail = (proc.stderr or proc.stdout or f"{name} failed").strip()
+    return LaunchResult(False, uri, detail)
+
+
 def _open_obsidian_uri(uri: str, note: Path) -> LaunchResult:
+    if sys.platform == "win32":
+        return _shell_open(uri, note)
+    if sys.platform == "darwin":
+        return _command_open("open", [uri], uri, note)
+
     last_err = "xdg-open/gio not found on PATH"
     tried = False
     for opener_name in ("xdg-open", "gio"):
@@ -266,7 +296,7 @@ def open_obsidian_note(path: str) -> LaunchResult:
         _raise_obsidian_window()
         return cli_result
 
-    # 2) Fallback: obsidian:// URI via xdg-open / gio
+    # 2) Fallback: obsidian:// URI via the OS handler
     uri = _obsidian_uri(note)
     uri_result = _open_obsidian_uri(uri, note)
     if uri_result.ok:

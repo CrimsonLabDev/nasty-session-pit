@@ -223,6 +223,7 @@ Sessions/Vesper/
 ## Known limits
 
 - Open in tmux needs a tmux server. Windows does not ship one.
+- Open in Obsidian uses the `obsidian` command when it is on PATH. Otherwise Windows hands the `obsidian://` link to the shell, macOS uses `open`, and Linux uses `xdg-open` or `gio`.
 - The systemd user unit is Linux only. macOS would use its own login service.
 - Obsidian path is fixed to a conventional vault layout (override requires code change today)
 - Session delete uses `grok sessions delete` (irreversible)
