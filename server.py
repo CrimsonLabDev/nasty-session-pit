@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from lib.last_open import load_last_open
+from lib.update_notice import update_status
 from lib.launcher import launch_grok, launch_grok_resume, open_obsidian_note
 from lib.sandbox_config import (
     ensure_launch_wiring,
@@ -100,7 +101,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="Nasty Session Pit",
-    version="1.13.0",
+    version="1.21.0",
     lifespan=lifespan,
     description="Local Grok Build session browser with Obsidian sync, sandbox modes, and copy-ready CLI commands",
 )
@@ -942,19 +943,29 @@ def favicon() -> FileResponse:
     )
 
 
+APP_VERSION = "1.21.0"
+GITHUB_REPO = "CrimsonLabDev/nasty-session-pit"
+
+
+@app.get("/api/update")
+def api_update() -> dict:
+    """Latest public GitHub release, when it is newer than this build."""
+    return update_status(APP_VERSION, GITHUB_REPO)
+
+
 @app.get("/")
 def index() -> HTMLResponse:
     """Serve index with cache-busted static URLs (mtime query)."""
     html_path = STATIC_DIR / "index.html"
     html = html_path.read_text(encoding="utf-8")
-    for name in ("app.js", "style.css"):
+    for name in ("app.js", "style.css", "update-banner.js"):
         p = STATIC_DIR / name
         ver = str(int(p.stat().st_mtime)) if p.is_file() else "0"
         html = html.replace(f"/static/{name}", f"/static/{name}?v={ver}")
     # Visible build marker so Viora can confirm the live UI (not a cached tab)
     html = html.replace(
         "<h1>Nasty Session Pit</h1>",
-        '<h1>Nasty Session Pit</h1><span class="build-tag" title="UI build id">v1.20</span>',
+        f'<h1>Nasty Session Pit</h1><span class="build-tag" title="UI build id">v{APP_VERSION}</span>',
     )
     return HTMLResponse(
         content=html,
