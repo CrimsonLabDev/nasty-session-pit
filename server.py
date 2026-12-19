@@ -675,7 +675,7 @@ def sync_obsidian() -> SyncResponse:
 
 _LOGICAL_GONE = (
     "Logical sessions are retired from the product UI. "
-    "Use per-Vesper Related Lilith links and direct genres. "
+    "Use related Grok.com chat links on each session, plus direct genres. "
     "Existing logical_sessions data is retained but not editable via API."
 )
 
@@ -773,7 +773,7 @@ def api_list_logical_sessions() -> dict:
         "total": len(rows),
         "genres": store.get_genre_catalog(),
         "deprecated": True,
-        "message": "Logical sessions are retired from the UI. Use Related Lilith on each Vesper session.",
+        "message": "Logical sessions are retired from the UI. Use Related Grok Chats on each session.",
     }
 
 

@@ -354,7 +354,7 @@ function sessionItemHtml(s, nested) {
   const lilithN = s.related_lilith_count ?? (s.related_lilith || []).length;
   const lilithHint =
     lilithN > 0
-      ? `<span class="session-lilith-count" title="Related Lilith sessions: ${lilithN}">L${lilithN}</span>`
+      ? `<span class="session-lilith-count" title="Related Grok.com chats: ${lilithN}">Grok ${lilithN}</span>`
       : "";
   const genreBadge = direct
     ? `<span class="session-genre-badge" style="${genreStyle(gColor)}" title="Genre: ${escAttr(direct)}">${esc(direct)}</span>`
@@ -410,7 +410,7 @@ function renderDetail(session) {
       </div>`;
         })
         .join("")
-    : `<div class="link-empty">None yet — add a session ID or URL and optional display name</div>`;
+    : `<div class="link-empty">None yet — add a Grok.com chat ID or URL and an optional display name</div>`;
 
   const genreNote = (session.genre || "").trim()
     ? "Set directly"
@@ -463,13 +463,13 @@ function renderDetail(session) {
       </div>
       <div class="link-section related-lilith-block">
         <div class="link-section-header">
-          <h3>Related Lilith Sessions (${lilithRefs.length})</h3>
+          <h3>Related Grok Chats (${lilithRefs.length})</h3>
         </div>
         <div class="link-list">
           ${lilithRows}
         </div>
         <div class="link-add">
-          <input id="related-lilith-id" type="text" placeholder="Lilith Session ID / URL" autocomplete="off">
+          <input id="related-lilith-id" type="text" placeholder="Grok.com chat ID / URL" autocomplete="off">
           <input id="related-lilith-title" type="text" placeholder="Display Name (optional)" autocomplete="off">
           <button class="btn btn-secondary btn-sm" type="button" id="btn-link-lilith">Add</button>
         </div>
@@ -549,7 +549,7 @@ function renderDetail(session) {
           { method: "DELETE" }
         );
         applySessionUpdate(updated);
-        showToast("Lilith link removed", "success");
+        showToast("Grok chat link removed", "success");
       } catch (e) {
         showToast(`Unlink failed: ${e.message}`, "error");
       }
@@ -571,7 +571,7 @@ async function linkRelatedLilith(sessionId) {
   const id = $("#related-lilith-id")?.value?.trim() || "";
   const title = $("#related-lilith-title")?.value?.trim() || "";
   if (!id) {
-    showToast("Enter a Lilith ID / URL", "error");
+    showToast("Enter a Grok.com chat ID or URL", "error");
     return;
   }
   try {
@@ -580,10 +580,18 @@ async function linkRelatedLilith(sessionId) {
       body: JSON.stringify({ id, title }),
     });
     applySessionUpdate(updated);
-    showToast("Lilith session linked", "success");
+    showToast("Grok chat linked", "success");
   } catch (e) {
     showToast(`Link failed: ${e.message}`, "error");
   }
+}
+
+function scrollSelectedSessionIntoView() {
+  if (!state.selectedId || !listEl) return;
+  const el = listEl.querySelector(
+    `.session-item[data-id="${CSS.escape(state.selectedId)}"]`
+  );
+  if (el) el.scrollIntoView({ block: "nearest" });
 }
 
 async function selectSession(id) {
@@ -593,6 +601,7 @@ async function selectSession(id) {
   renderList();
   renderDetail(session || null);
   renderLastOpen();
+  scrollSelectedSessionIntoView();
 }
 
 function updateSessionCount() {
@@ -907,9 +916,9 @@ function lastOpenCard(row) {
   const where = row.where ? `<span class="last-open-where">${esc(row.where)}</span>` : "";
   const last = row.last ? `<div class="last-open-last">${esc(row.last)}</div>` : "";
   return `
-    <article class="last-open-item${active}" data-last-open="${escAttr(row.id)}">
+    <article class="last-open-item${active}" data-last-open="${escAttr(row.id)}" data-open-session="${escAttr(row.id)}">
       <div class="last-open-item-top">
-        <button type="button" class="last-open-name" data-open-session="${escAttr(row.id)}">${esc(row.title)}</button>
+        <button type="button" class="last-open-name">${esc(row.title)}</button>
         ${workStatusButton(row.id, row.done)}
         <span class="${statusCls}">${esc(status)}</span>
       </div>
@@ -941,6 +950,7 @@ function renderLastOpen() {
   if (!list || !hint) return;
   const rows = state.lastOpen;
   const history = state.lastOpenHistory;
+  const scrollTop = list.scrollTop;
   if (!rows.length && !history.length) {
     hint.textContent = "Nothing saved yet. Open a Vesper session and this fills in within a minute.";
     list.innerHTML = `<p class="last-open-empty">No last-open sessions.</p>`;
@@ -954,10 +964,12 @@ function renderLastOpen() {
       : `Still open · ${running}.`;
   hint.textContent = `${nowLine} History keeps 90 days. Done and in progress are judged once a day.`;
   list.innerHTML = `${rows.map(lastOpenCard).join("")}${historyMarkup(history)}`;
+  list.scrollTop = scrollTop;
 
-  list.querySelectorAll("[data-open-session]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const id = btn.dataset.openSession;
+  list.querySelectorAll("[data-open-session]").forEach((card) => {
+    card.addEventListener("click", async (e) => {
+      if (e.target.closest("[data-copy-last], [data-toggle-done], .work-status")) return;
+      const id = card.dataset.openSession;
       let session = state.sessions.find((item) => item.id === id);
       if (!session) {
         try {

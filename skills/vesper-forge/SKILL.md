@@ -45,7 +45,7 @@ vesper-forge --stop
 ### Session features
 
 - **Direct genre:** List/detail dropdown; user-managed catalog (**Manage** in sidebar); empty = Unset (filter: Uncategorized); `vesper-hub.json` → `genre_catalog` + `genres`
-- **Related Lilith:** On Vesper session detail — add id/URL + optional title; multi; Unlink. Stored in `vesper-hub.json` → `related_lilith[session_id]`
+- **Related Grok Chats:** On the session detail — Grok.com chat id/URL + optional title; multi; Unlink. Lilith means a Grok.com chat. The screen says Related Grok Chats. Stored in `vesper-hub.json` → `related_lilith[session_id]`
 - **API:** `POST/DELETE /api/sessions/{id}/lilith`
 - **All-sessions overview Canvas:** API only. The top bar no longer shows All Vesper Canvas / All Lilith Canvas.
 - **Delete:** `grok sessions delete` with local-dir fallback on remote/network failure

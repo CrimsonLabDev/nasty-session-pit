@@ -1219,6 +1219,7 @@ body.sidebar-resizing * {
   flex-direction: column;
   gap: 6px;
   width: 100%;
+  min-width: 0;
   margin-bottom: 8px;
   padding: 10px;
   border: 1px solid var(--border);
@@ -1226,6 +1227,7 @@ body.sidebar-resizing * {
   background: transparent;
   color: inherit;
   text-align: left;
+  cursor: pointer;
 }
 
 .last-open-item:hover,
@@ -1240,11 +1242,12 @@ body.sidebar-resizing * {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
 }
 
 .last-open-name {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 8rem;
+  min-width: 6rem;
   padding: 0;
   border: none;
   background: transparent;
@@ -1253,6 +1256,7 @@ body.sidebar-resizing * {
   font-weight: 600;
   text-align: left;
   cursor: pointer;
+  overflow-wrap: anywhere;
 }
 
 .last-open-name:hover {
@@ -1260,11 +1264,12 @@ body.sidebar-resizing * {
 }
 
 .last-open-status {
-  flex-shrink: 0;
+  flex: 0 0 auto;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--text-muted);
 }
 
@@ -1275,6 +1280,7 @@ body.sidebar-resizing * {
 .last-open-meta {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   min-width: 0;
 }
@@ -1282,7 +1288,8 @@ body.sidebar-resizing * {
 .last-open-where {
   font-size: 11px;
   color: var(--text-muted);
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .last-open-last {

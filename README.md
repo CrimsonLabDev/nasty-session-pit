@@ -29,7 +29,7 @@ On Windows 11, in the browser. Empty, which is what a machine with no sessions s
 - List local Grok sessions (`~/.grok/sessions/`)
 - Search, pin, rename (display aliases stored locally)
 - **Direct genre** on each session + collapsible genre tree
-- **Related Lilith sessions** — manual id/url + optional title
+- **Related Grok chats** — Grok.com chat id or URL, plus an optional title
 - **New default** sandbox control (maxsec / coding / off) for plain `grok`
 - **Copy new** / **Copy resume** CLI snippets (terminal-first)
 - Per-session **launch sandbox** badge (read-only from `summary.json`)
@@ -136,9 +136,9 @@ If you do **not** use Open in tmux / New:
 
 Paste into any terminal. **Copy resume** buttons choose sandbox for the *new process* only (★ marks the session’s original launch sandbox). The recorded session sandbox is never rewritten from the UI.
 
-### Related Lilith sessions
+### Related Grok chats
 
-Each Vesper session can hold a list of related Lilith (Grok chat) refs:
+Lilith means a Grok.com chat. The screen label is **Related Grok Chats**. Each session can hold those chat ids or URLs. The stored field name stays `related_lilith`:
 
 - **id** — freeform session id or URL
 - **title** — optional display name
@@ -161,7 +161,7 @@ Each Vesper session can have one **direct genre** from a **user-managed catalog*
 
 ### Logical sessions (retired)
 
-Viora’s product model is **simple**: each Vesper session has **direct genre** + **Related Lilith** links only.
+The product model is simple: each session has a **direct genre** plus **Related Grok Chats** links.
 
 - **No Logical tab / create UI** (never re-introduced)
 - Mutation APIs (`POST/PATCH/DELETE` under `/api/logical-sessions…`) return **410 Gone**
